@@ -28,3 +28,27 @@ yourself :)
 8. Outside of the chroot, `./flatpak/flatpak-armv7.sh`
 
 # Server
+
+## Docker
+1. Install Docker and Docker Compose. On Linux, this is as simple as `sudo apt install docker.io docker-compose` 
+   (sometimes `docker` instead of `docker.io`).
+2. **(Optional)** If you do not already have a certificate, you can get one in two different ways. If you are unsure
+   which to pick, the simplest is (i) and it will probably work until the release of the first version of Vertex.
+   1. You can get an unverified certificate by self-signing one with OpenSSL 
+      [guide](https://www.ibm.com/support/knowledgecenter/SSMNED_5.0.0/com.ibm.apic.cmc.doc/task_apionprem_gernerate_self_signed_openSSL.html).
+      This currently works for the client, but in the future, it will trigger a warning or cause an error.
+   2. You can get a verified certificate for free with LetsEncrypt through its [Certbot](https://certbot.eff.org/instructions). 
+      You may also want to put an Nginx/Apache reverse proxy in front of Vertex so that you don't have to restart it every time 
+      to renew a certificate 
+      [(guide)](https://medium.com/@mightywomble/how-to-set-up-nginx-reverse-proxy-with-lets-encrypt-8ef3fd6b79e5).
+3. Copy your certificate and key files to `server/docker/` (named `cert.pem` and `key.pem` respectively).
+4. Run `VERTEX_SERVER_PORT=443 docker-compose up` in the main directory `vertex/` (if this does not work, 
+   try `VERTEX_SERVER_PORT=443 sudo docker-compose up`). Add `--build` to the end to rebuild for new updates. 
+   To set the password for `key.pem`, edit the values in `vertex/.env`. 
+
+
+## Without Docker
+
+1. Set up postgresql and create a database called `vertex`. Configure `db.conf` appropriately.
+2. Set up a certificate. See the Docker section.
+3. Run `cargo +nightly build --release` in `server/`
