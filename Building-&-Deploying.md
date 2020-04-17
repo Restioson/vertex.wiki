@@ -52,3 +52,4 @@ Run `./flatpak/flatpak.sh` in the `client/gtk` directory. It will ask for `sudo`
 
 **Warning:** *First time* (and in general on Docker) compilation may take very long for the server (~10min). Grab a cup 
 of coffee ;).
+
