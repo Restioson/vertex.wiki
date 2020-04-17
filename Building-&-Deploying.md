@@ -46,9 +46,11 @@ yourself :)
    try `VERTEX_SERVER_PORT=443 sudo docker-compose up`). Add `--build` to the end to rebuild for new updates. 
    To set the password for `key.pem`, edit the values in `vertex/.env`. 
 
-
 ## Without Docker
 
 1. Set up postgresql and create a database called `vertex`. Configure `db.conf` appropriately.
 2. Set up a certificate. See the Docker section.
 3. Run `cargo +nightly build --release` in `server/`
+
+**Warning:** *First time* (and in general on Docker) compilation may take very long for the server (~10min). Grab a cup 
+of coffee ;).
