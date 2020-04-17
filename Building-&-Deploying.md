@@ -7,10 +7,8 @@
 4. Install OpenAL and libsndfile (guide [here](https://docs.rs/crate/ears/0.7.0))
 
 ## Deploying - Linux
-` flatpak build-init --arch=arm .flatpak-builder/ cf.vertex.gtk org.freedesktop.Sdk org.freedesktop.Platform`
-Run `./flatpak/flatpak.sh` in the `client/gtk` directory. It will ask for `sudo` permissions in order to delete the
-`.flatpak-builder` directory (which currently breaks Cargo). Don't just believe us though, go read the shell script for
-yourself :)
+
+Run `./flatpak/flatpak.sh` in the `client/gtk` directory. It will ask for `sudo` permissions in order to delete the `.flatpak-builder` directory (which currently breaks Cargo). Don't just believe us though, go read the shell script for yourself :)
 
 ## Cross Compiling for ARM - Ubuntu
 
