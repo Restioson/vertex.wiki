@@ -14,7 +14,7 @@ Run `./flatpak/flatpak.sh` in the `client/gtk` directory. It will ask for `sudo`
 
 **Note:** This is not meant as a one-size-fits-all guide. It is just a collection of notes 
 
-1. Set up a new chroot, sharing `~/.cargo`, `/dev/`, `/sys/`, and the vertex directory.
+1. Set up a new chroot, sharing `~/.cargo`, `/dev/`, `/proc/`, and the vertex directory (with `mount --bind [dir] [chroot]/[dir]`).
 2. `dpkg --add-architecture armhf`
 3. Add `deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports eoan main universe` to `/etc/apt/sources.list`, substituting
    your codename for `eoan`.
