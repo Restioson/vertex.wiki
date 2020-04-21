@@ -1,14 +1,30 @@
 # Client
 
-## For Developing
+## For Developing - Linux
 1. Install the latest Rust **nightly** compiler
 2. Install gtk+ development libraries  (guide [here](https://gtk-rs.org/docs-src/requirements))
 3. Install the openssl development package (`sudo apt install libssl-dev` on Linux)
 4. Install OpenAL and libsndfile (guide [here](https://docs.rs/crate/ears/0.7.0))
 
+## For Developing - Windows
+1. Install the latest Rust GNU Nightly toolchain (`nightly-x86_64-pc-windows-gnu`)
+   - you can set this for just the client workspace by running `rustup default nightly-x86_64-pc-windows-gnu` in the `client/gtk` directory
+2. Install [MSYS2](https://www.msys2.org/)
+3. Install required dependencies from MSYS2 terminal:
+   - GTK: `pacman -S mingw-w64-x86_64-gtk3`
+   - Dev Toolchains: `pacman -S mingw-w64-x86_64-toolchain base-devel`
+   - OpenAL & libsndfile: `pacman -S mingw-w64-x86_64-libsndfile mingw-w64-x86_64-openal`
+
 ## Deploying - Linux
 
 Run `./flatpak/flatpak.sh` in the `client/gtk` directory. It will ask for `sudo` permissions in order to delete the `.flatpak-builder` directory (which currently breaks Cargo). Don't just believe us though, go read the shell script for yourself :)
+
+## Deploying - Windows
+
+Vertex makes use of WiX to produce its installer. The installer can be produced by running `cargo wix`
+The resulting `.msi` can be found in `target/release/wix`
+
+If you experience issues when building, ensure `C:\msys64\mingw64\bin` is on your `PATH`
 
 ## Cross Compiling for ARM - Ubuntu
 
