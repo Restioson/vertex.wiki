@@ -2,6 +2,6 @@ _Todo: write guide_
 
 ## Errors
 
-
-| Access denied | The administrator does not have the rights to perform an action, or the target has greater permissions than the administrator. |
+| Name          | Description                                                                                                                    |
 |---------------|--------------------------------------------------------------------------------------------------------------------------------|
+| Access denied | The administrator does not have the rights to perform an action, or the target has greater permissions than the administrator. |
