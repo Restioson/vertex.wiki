@@ -30,7 +30,7 @@ If you experience issues when building, ensure `C:\msys64\mingw64\bin` is on you
 
 **Note:** This is not meant as a one-size-fits-all guide. It is just a collection of notes 
 
-1. Set up a new chroot, sharing `~/.cargo`, `/dev/`, `/proc/`, and the vertex directory (with `mount --bind [dir] [chroot]/[dir]`).
+1. Set up a and enter new chroot, sharing `~/.cargo`, `/dev/`, `/proc/`, and the vertex directory (to the chroot's `/root/vertex`, for instance) with `mount --bind [dir] [chroot]/[dir]`.
 2. `dpkg --add-architecture armhf`
 3. Add `deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports eoan main universe` to `/etc/apt/sources.list`, substituting
    your codename for `eoan`.
@@ -38,8 +38,9 @@ If you experience issues when building, ensure `C:\msys64\mingw64\bin` is on you
 5. `apt install libgtk-3-dev:armhf libssl-dev:armhf libdbus-1:armhf libopenal-dev:armhf libsndfile1-dev:armhf` or similar (and the rest of required programs...)
 6. `apt install {gcc,g++}-multilib-arm-linux-gnueabihf`
 7. `rustup +nightly target add armv7-unknown-linux-gnueabihf`
-8. `PKG_CONFIG_ALLOW_CROSS=1 PKG_CONFIG_PATH=/usr/lib/arm-linux-gnueabihf/pkgconfig/ cargo +nightly build --release --features deploy --target armv7-unknown-linux-gnueabihf`
-8. Outside of the chroot, `./flatpak/flatpak-armv7.sh`
+8. `export PATH=$PATH:~/.cargo/bin`
+9. `PKG_CONFIG_ALLOW_CROSS=1 PKG_CONFIG_PATH=/usr/lib/arm-linux-gnueabihf/pkgconfig/ cargo +nightly build --release --features deploy --target armv7-unknown-linux-gnueabihf`
+10. Outside of the chroot, `./flatpak/flatpak-armv7.sh`
 
 # Server
 
