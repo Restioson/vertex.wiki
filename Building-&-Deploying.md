@@ -21,7 +21,11 @@ Run `./flatpak/flatpak.sh` in the `client/gtk` directory. It will ask for `sudo`
 
 ## Deploying - Windows
 
-Vertex makes use of WiX to produce its installer. The installer can be produced by running `cargo wix`
+Vertex makes use of WiX to produce its installer. To generate the installer, install the `cargo-wix` and `cargo-eval` plugins:
+ - `cargo install cargo-wix`
+ - `cargo install cargo-eval`
+
+Then, the installer can be produced by running `cargo eval installer`
 The resulting `.msi` can be found in `target/release/wix`
 
 If you experience issues when building, ensure `C:\msys64\mingw64\bin` is on your `PATH`
