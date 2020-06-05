@@ -5,6 +5,7 @@
 2. Install gtk+ development libraries  (guide [here](https://gtk-rs.org/docs-src/requirements))
 3. Install the openssl development package (`sudo apt install libssl-dev` on Linux)
 4. Install OpenAL and libsndfile (guide [here](https://docs.rs/crate/ears/0.7.0))
+5. Install [`protoc`](https://developers.google.com/protocol-buffers/)
 
 ## For Developing - Windows
 1. Install the latest Rust GNU Nightly toolchain (`nightly-x86_64-pc-windows-gnu`)
